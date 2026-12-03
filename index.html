@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Website pembuat Curriculum Vitae modern dan profesional.">
+<title>MyCV - Buat CV Profesional</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--primary:#2563eb;--dark:#101827;--muted:#64748b;--bg:#f4f7fc;--border:#e2e8f0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--dark)}
+.navbar{height:75px;padding:0 8%;display:flex;justify-content:space-between;align-items:center;background:white;border-bottom:1px solid var(--border)}
+.logo{font-size:25px;font-weight:800;color:var(--primary)}.logo span{color:var(--dark)}
+.nav-text{font-size:13px;color:var(--muted)}
+.hero{padding:65px 20px 45px;text-align:center;background:linear-gradient(135deg,#102c58,#2563eb);color:white}
+.hero .tag{display:inline-block;padding:8px 15px;border-radius:30px;background:#ffffff20;font-size:12px;margin-bottom:20px}
+.hero h1{font-size:clamp(30px,5vw,48px);font-weight:800;margin-bottom:15px}
+.hero p{max-width:580px;margin:auto;color:#dbeafe;line-height:1.8;font-size:14px}
+.main{max-width:1100px;margin:40px auto;padding:0 20px}
+.section-title{margin-bottom:25px}.section-title h2{font-size:23px;margin-bottom:8px}.section-title p{color:var(--muted);font-size:13px}
+.card{background:white;padding:30px;border:1px solid var(--border);border-radius:16px;box-shadow:0 8px 30px #0f172a08;margin-bottom:25px}
+.card-title{display:flex;align-items:center;gap:12px;margin-bottom:25px;padding-bottom:15px;border-bottom:1px solid var(--border)}
+.number{background:#eff6ff;color:var(--primary);padding:10px 13px;border-radius:9px;font-weight:800}
+.card-title h3{font-size:17px}.card-title p{font-size:12px;color:var(--muted);margin-top:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.form-group{margin-bottom:20px}.full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:9px}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:9px;font:13px Inter,Arial,sans-serif;outline:none;background:#fff;color:var(--dark);transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px #2563eb15}
+textarea{min-height:110px;resize:vertical}input[type=file]{background:#f8fafc}
+.hint{color:var(--muted);font-size:11px;margin-top:7px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+button{border:0;border-radius:9px;padding:14px 22px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);opacity:.9}
+.primary{background:var(--primary);color:white}.secondary{background:#f1f5f9;color:#334155}.success{background:#059669;color:white}
+#preview{display:none;background:white;border-radius:16px;padding:35px;margin-top:35px;box-shadow:0 8px 30px #0f172a10}
+.cv-header{display:flex;align-items:center;gap:25px;padding-bottom:25px;border-bottom:3px solid var(--primary)}
+.cv-photo{width:115px;height:115px;border-radius:16px;object-fit:cover;background:#eff6ff;display:none}
+.cv-name{font-size:27px;font-weight:800;margin-bottom:8px;overflow-wrap:anywhere}
+.cv-jurusan{color:var(--primary);font-size:13px;font-weight:700}.cv-school{font-size:13px;color:var(--muted);margin-top:8px}
+.cv-section{margin-top:28px}.cv-section h3{color:var(--primary);font-size:15px;margin-bottom:15px;padding-bottom:9px;border-bottom:1px solid var(--border)}
+.cv-info{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cv-item{font-size:13px;line-height:1.7;overflow-wrap:anywhere}.cv-item strong{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}
+.cv-description{line-height:1.8;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:12px}
+@media(max-width:650px){.navbar{padding:0 20px}.hero{padding:50px 20px}.grid,.cv-info{grid-template-columns:1fr;gap:0}.card{padding:20px}.cv-header{align-items:flex-start;flex-direction:column}#preview{padding:20px}}
+@media print{@page{size:A4;margin:15mm}body{background:white}.navbar,.hero,.main>.section-title,#cvForm,.footer,.print-actions{display:none!important}.main{max-width:none;padding:0;margin:0}#preview{display:block!important;padding:0;margin:0;box-shadow:none;border:0}.cv-header,.cv-section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav class="navbar"><div class="logo">My<span>CV.</span></div><div class="nav-text">CV Builder Professional</div></nav>
+<section class="hero"><div class="tag">✦ PROFESSIONAL CV BUILDER</div><h1>Buat CV Impianmu</h1><p>Buat daftar riwayat hidup yang modern, profesional, dan menarik. Isi data dirimu dan dapatkan CV siap dicetak.</p></section>
+<main class="main">
+<div class="section-title"><h2>Lengkapi Data Dirimu</h2><p>Masukkan informasi yang benar untuk membuat CV profesional.</p></div>
+<form id="cvForm">
+<div class="card">
+<div class="card-title"><div class="number">01</div><div><h3>Informasi Pribadi</h3><p>Identitas dan data diri kamu</p></div></div>
+<div class="grid">
+<div class="form-group full"><label for="foto">Foto Profil</label><input type="file" id="foto" accept="image/png,image/jpeg,image/webp"><p class="hint">Gunakan foto formal dengan format JPG, PNG, atau WEBP.</p></div>
+<div class="form-group"><label for="nama">Nama Lengkap *</label><input id="nama" placeholder="Contoh: Andi Saputra" required></div>
+<div class="form-group"><label for="sekolah">Nama Sekolah *</label><input id="sekolah" placeholder="Nama sekolah kamu" required></div>
+<div class="form-group full"><label for="jurusan">Jurusan *</label><select id="jurusan" required><option value="">Pilih jurusan</option><option>Teknik Komputer dan Jaringan (TKJ)</option><option>Manajemen Perkantoran (MP)</option><option>Perhotelan (HOTEL)</option><option>Teknik Kendaraan Ringan (TKR)</option><option>Teknik Sepeda Motor (TSM)</option><option>Teknik Elektronika Industri (TEI)</option></select></div>
+<div class="form-group"><label for="tempat">Tempat Lahir *</label><input id="tempat" placeholder="Contoh: Jakarta" required></div>
+<div class="form-group"><label for="tanggal">Tanggal Lahir *</label><input type="date" id="tanggal" required></div>
+<div class="form-group"><label for="umur">Umur</label><input id="umur" placeholder="Otomatis dihitung" readonly></div>
+<div class="form-group"><label for="tinggal">Tempat Tinggal *</label><input id="tinggal" placeholder="Contoh: Jakarta Selatan" required></div>
+<div class="form-group full"><label for="alamat">Alamat Lengkap *</label><textarea id="alamat" placeholder="Masukkan alamat lengkap..." required></textarea></div>
+</div></div>
+<div class="card">
+<div class="card-title"><div class="number">02</div><div><h3>Minat dan Keahlian</h3><p>Kenali kemampuan dan kegiatan favoritmu</p></div></div>
+<div class="grid">
+<div class="form-group full"><label for="hobi">Hobi *</label><input id="hobi" placeholder="Contoh: Membaca, olahraga, desain grafis" required></div>
+<div class="form-group full"><label for="keahlian">Keahlian *</label><textarea id="keahlian" placeholder="Tuliskan keahlian yang kamu kuasai..." required></textarea></div>
+</div></div>
+<div class="card">
+<div class="card-title"><div class="number">03</div><div><h3>Tentang Saya</h3><p>Ceritakan kepribadian dan tujuanmu</p></div></div>
+<div class="form-group"><label for="deskripsi">Deskripsi Diri *</label><textarea id="deskripsi" placeholder="Contoh: Saya adalah siswa yang memiliki semangat belajar tinggi, disiplin, bertanggung jawab, dan mampu bekerja sama dalam tim..." required></textarea></div>
+</div>
+<div class="actions"><button type="submit" class="primary">✦ BUAT CV SAYA</button><button type="reset" class="secondary">RESET FORM</button></div>
+</form>
+<section id="preview">
+<div class="cv-header"><img id="outFoto" class="cv-photo" alt="Foto profil"><div><div class="cv-name" id="outNama"></div><div class="cv-jurusan" id="outJurusan"></div><div class="cv-school" id="outSekolah"></div></div></div>
+<div class="cv-section"><h3>INFORMASI PRIBADI</h3><div class="cv-info">
+<div class="cv-item"><strong>Tempat Lahir</strong><span id="outTempat"></span></div>
+<div class="cv-item"><strong>Tanggal Lahir</strong><span id="outTanggal"></span></div>
+<div class="cv-item"><strong>Umur</strong><span id="outUmur"></span></div>
+<div class="cv-item"><strong>Tempat Tinggal</strong><span id="outTinggal"></span></div>
+<div class="cv-item full"><strong>Alamat Lengkap</strong><span id="outAlamat"></span></div>
+</div></div>
+<div class="cv-section"><h3>HOBI DAN MINAT</h3><p class="cv-description" id="outHobi"></p></div>
+<div class="cv-section"><h3>KEAHLIAN</h3><p class="cv-description" id="outKeahlian"></p></div>
+<div class="cv-section"><h3>DESKRIPSI DIRI</h3><p class="cv-description" id="outDeskripsi"></p></div>
+<div class="actions print-actions"><button class="success" type="button" onclick="window.print()">↓ DOWNLOAD / SIMPAN PDF</button><button class="secondary" type="button" onclick="document.getElementById('cvForm').scrollIntoView({behavior:'smooth'})">EDIT DATA</button></div>
+</section>
+</main>
+<footer class="footer"><p>© 2026 MyCV Builder. Create Your Professional Future.</p></footer>
+<script>
+const form=document.getElementById('cvForm');
+const tanggal=document.getElementById('tanggal');
+const foto=document.getElementById('foto');
+let fotoURL='';
+tanggal.max=new Date().toISOString().split('T')[0];
+tanggal.addEventListener('change',function(){
+ if(!this.value)return;
+ const lahir=new Date(this.value+'T00:00:00');
+ const sekarang=new Date();
+ let usia=sekarang.getFullYear()-lahir.getFullYear();
+ const belum=sekarang.getMonth()<lahir.getMonth()||(sekarang.getMonth()===lahir.getMonth()&&sekarang.getDate()<lahir.getDate());
+ if(belum)usia--;
+ document.getElementById('umur').value=usia>=0?usia+' Tahun':'';
+});
+foto.addEventListener('change',function(){
+ const file=this.files[0];
+ if(!file)return;
+ if(fotoURL)URL.revokeObjectURL(fotoURL);
+ fotoURL=URL.createObjectURL(file);
+});
+form.addEventListener('submit',function(e){
+ e.preventDefault();
+ const fields={outNama:'nama',outSekolah:'sekolah',outJurusan:'jurusan',outTempat:'tempat',outUmur:'umur',outTinggal:'tinggal',outAlamat:'alamat',outHobi:'hobi',outKeahlian:'keahlian',outDeskripsi:'deskripsi'};
+ for(const output in fields)document.getElementById(output).textContent=document.getElementById(fields[output]).value;
+ const lahir=new Date(tanggal.value+'T00:00:00');
+ document.getElementById('outTanggal').textContent=lahir.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+ const gambar=document.getElementById('outFoto');
+ if(fotoURL){gambar.src=fotoURL;gambar.style.display='block';}
+ else{gambar.removeAttribute('src');gambar.style.display='none';}
+ const preview=document.getElementById('preview');
+ preview.style.display='block';
+ preview.scrollIntoView({behavior:'smooth',block:'start'});
+});
+form.addEventListener('reset',function(){
+ document.getElementById('preview').style.display='none';
+ if(fotoURL){URL.revokeObjectURL(fotoURL);fotoURL='';}
+ document.getElementById('outFoto').removeAttribute('src');
+});
+</script>
+</body>
+</html>
